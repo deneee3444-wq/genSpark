@@ -172,10 +172,10 @@ class GensparkSessionError(Exception):
 class SpamokMail:
     def random_email(self) -> str:
         s = "".join(random.SystemRandom().choice(string.ascii_lowercase + string.digits) for _ in range(15))
-        return f"{s}@spamok.com"
+        return f"{s}@solarflarecorp.com"
 
     def get_confirm_link(self, mail: str, timeout: int = 30) -> Optional[str]:
-        addr = mail.replace("@spamok.com", "")
+        addr = mail.replace("@solarflarecorp.com", "")
         for _ in range(timeout):
             try:
                 r = py_requests.get(f"https://api.spamok.com/v2/EmailBox/{addr}", timeout=10)
